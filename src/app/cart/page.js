@@ -1,8 +1,8 @@
 "use client";
 
-import { useCart } from "@/context/cartcontext";
+import { CartProvider, useCart } from "@/context/cartcontext";
 
-export default function CartPage() {
+function CartContent() {
   const { cart, totalItems, totalPrice } = useCart();
 
   return (
@@ -54,5 +54,13 @@ export default function CartPage() {
         </div>
       </div>
     </main>
+  );
+}
+
+export default function CartPage() {
+  return (
+    <CartProvider>
+      <CartContent />
+    </CartProvider>
   );
 }
