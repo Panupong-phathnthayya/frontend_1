@@ -1,7 +1,5 @@
-import { Geist, Geist_Mono } from "next/font/google";
-import { Prompt } from "next/font/google";
+import { Geist, Geist_Mono, Prompt } from "next/font/google";
 import { CartProvider } from "@/context/cartcontext";
-
 
 const prompt = Prompt({
   subsets: ["thai", "latin"],
@@ -31,7 +29,9 @@ export default function RootLayout({ children }) {
       className={`${prompt.variable} ${geistSans.variable} ${geistMono.variable}`}
     >
       <body className="min-h-screen flex flex-col">
-        {children}
+        <CartProvider>
+          {children}
+        </CartProvider>
       </body>
     </html>
   );
